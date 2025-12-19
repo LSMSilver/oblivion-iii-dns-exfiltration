@@ -1,0 +1,13 @@
+file exfiltrator
+
+strings exfiltrator
+
+chmod +x exfiltrator
+
+./exfiltrator
+
+strace -f -xx -e trace=sendto ./exfiltrator 2> dns.log
+
+grep sendto dns.log
+
+grep sendto dns.log | sed -n 's/.*"\\x00\\x\([0-9a-f][0-9a-f]\).*/\1/p' | xxd -r -p > mensaje.txt
