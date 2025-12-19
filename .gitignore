@@ -1,0 +1,14 @@
+# Binarios del challenge
+challenge/
+
+# Archivos temporales
+*.swp
+*.tmp
+*.bak
+
+# Logs genéricos (si no son parte del análisis)
+*.log~
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
